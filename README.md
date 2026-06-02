@@ -1,6 +1,6 @@
 # 🐾 Clinique Vétérinaire
 
-Projet: Module Web Services ESME Ingé 2D  
+Projet: Web Services ESME Ingé 2D  
 **Équipe :** Karl Juttin, Léonie Schmit, Améziane Haouanoh, Kenza Laaziri
 
 Application web de gestion pour une clinique vétérinaire permettant de gérer les propriétaires, leurs animaux, les vétérinaires et les consultations médicales.
@@ -29,7 +29,7 @@ docker-compose up --build
 
 L'application est ensuite accessible sur **http://localhost:5173/**
 
-> La première exécution peut prendre quelques minutes le temps de construire les images Docker.
+La première exécution peut prendre quelques minutes le temps de construire les images Docker.
 
 ### Arrêter l'application
 

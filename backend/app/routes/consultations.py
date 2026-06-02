@@ -48,3 +48,29 @@ def delete_consultation(id):
     db.session.delete(c)
     db.session.commit()
     return jsonify({'message': 'Consultation supprimée'}), 200
+
+@consultations_bp.route('/consultations/<int:id>', methods=['PUT'])
+def update_consultation(id):
+    c = Consultation.query.get_or_404(id)
+    data = request.get_json()
+
+    if 'date' in data:
+        try:
+            date_consult = date.fromisoformat(data['date'])
+        except ValueError:
+            return jsonify({'error': 'Format de date invalide (YYYY-MM-DD)'}), 400
+        if date_consult > date.today():
+            return jsonify({'error': 'La date ne peut pas être dans le futur'}), 400
+        c.date = date_consult
+
+    if 'tarif' in data:
+        if float(data['tarif']) < 0:
+            return jsonify({'error': 'Le tarif doit être positif ou nul'}), 400
+        c.tarif = float(data['tarif'])
+
+    for champ in ['animal_id', 'veterinaire_id', 'motif', 'diagnostic', 'traitement']:
+        if champ in data:
+            setattr(c, champ, data[champ])
+
+    db.session.commit()
+    return jsonify(c.to_dict())
